@@ -175,7 +175,7 @@ impl Runtime {
         }
     }
 
-    pub fn view(&self, now_mono_ms: u64, now_utc_ms: i64) -> SessionView {
+    pub fn view(&self, now_mono_ms: u64, _now_utc_ms: i64) -> SessionView {
         let Some(engine) = self.engine.as_ref() else {
             return Self::empty_view();
         };

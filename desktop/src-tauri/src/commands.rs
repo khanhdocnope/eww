@@ -134,15 +134,15 @@ pub fn abandon_session(
     if !confirmed {
         return Ok(rt.view(now_mono, now_wall));
     }
+    let session_id = rt.session_id.clone().unwrap_or_default();
+    if session_id.is_empty() {
+        return Err("Thiếu mã phiên".into());
+    }
     let Some(engine) = rt.engine.as_mut() else {
         return Err("Không có phiên đang chạy".into());
     };
     if !engine.is_active() {
         return Err("Không có phiên đang chạy".into());
-    }
-    let session_id = rt.session_id.clone().unwrap_or_default();
-    if session_id.is_empty() {
-        return Err("Thiếu mã phiên".into());
     }
     let old_engine = engine.clone();
     let effects = engine.abandon(now_mono, true);
