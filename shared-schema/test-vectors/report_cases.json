@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "note": "Report builder test vectors dùng chung Rust/Kotlin. Số nguyên so tuyệt đối; tỉ lệ so với dung sai 1e-9. So sánh top_offenders theo thứ tự: penalty_points desc, count desc, distraction_ms desc, app_label asc, platform asc, app_id asc.",
+  "cases": [
+    {
+      "name": "weighted_overall_and_window_clipping",
+      "days": 7,
+      "start_utc_ms": 1000000,
+      "end_utc_ms": 2000000,
+      "input": {
+        "segments": [
+          { "platform": "windows", "phase": "RUNNING", "started_at_utc_ms": 0, "ended_at_utc_ms": 1500000 },
+          { "platform": "windows", "phase": "GRACE", "started_at_utc_ms": 1200000, "ended_at_utc_ms": 1250000 },
+          { "platform": "windows", "phase": "PENALIZED", "started_at_utc_ms": 1500000, "ended_at_utc_ms": 1600000 },
+          { "platform": "android", "phase": "RUNNING", "started_at_utc_ms": 1400000, "ended_at_utc_ms": 1800000 },
+          { "platform": "android", "phase": "RUNNING", "started_at_utc_ms": 1900000, "ended_at_utc_ms": 2100000 }
+        ],
+        "ledger": [
+          { "platform": "windows", "points": 5 },
+          { "platform": "windows", "points": 5 },
+          { "platform": "windows", "points": 5 },
+          { "platform": "windows", "points": 20 },
+          { "platform": "android", "points": 5 }
+        ],
+        "violations": [
+          { "platform": "windows", "app_id": "youtube.exe", "app_label": "YouTube", "distraction_ms": 30000, "points": 5 },
+          { "platform": "windows", "app_id": "youtube.exe", "app_label": "YouTube", "distraction_ms": 20000, "points": 5 },
+          { "platform": "windows", "app_id": "discord.exe", "app_label": "Discord", "distraction_ms": 10000, "points": 5 },
+          { "platform": "android", "app_id": "com.google.android.youtube", "app_label": "YouTube", "distraction_ms": 30000, "points": 5 }
+        ],
+        "outcomes": [
+          { "platform": "windows", "state": "COMPLETED" },
+          { "platform": "windows", "state": "ABANDONED" },
+          { "platform": "android", "state": "COMPLETED" }
+        ]
+      },
+      "expected": {
+        "schema_version": 1,
+        "window": { "days": 7, "start_utc_ms": 1000000, "end_utc_ms": 2000000 },
+        "desktop": {
+          "focus_ms": 500000,
+          "grace_ms": 50000,
+          "penalized_ms": 100000,
+          "focus_rate": 0.7692307692307693,
+          "completion_rate": 0.5,
+          "penalty_points": 35,
+          "completed": 1,
+          "abandoned": 1,
+          "top_offenders": [
+            { "platform": "windows", "app_id": "youtube.exe", "app_label": "YouTube", "count": 2, "penalty_points": 10, "distraction_ms": 50000 },
+            { "platform": "windows", "app_id": "discord.exe", "app_label": "Discord", "count": 1, "penalty_points": 5, "distraction_ms": 10000 }
+          ]
+        },
+        "android": {
+          "focus_ms": 500000,
+          "grace_ms": 0,
+          "penalized_ms": 0,
+          "focus_rate": 1.0,
+          "completion_rate": 1.0,
+          "penalty_points": 5,
+          "completed": 1,
+          "abandoned": 0,
+          "top_offenders": [
+            { "platform": "android", "app_id": "com.google.android.youtube", "app_label": "YouTube", "count": 1, "penalty_points": 5, "distraction_ms": 30000 }
+          ]
+        },
+        "overall": {
+          "focus_ms": 1000000,
+          "grace_ms": 50000,
+          "penalized_ms": 100000,
+          "focus_rate": 0.8695652173913043,
+          "completion_rate": 0.6666666666666666,
+          "penalty_points": 40,
+          "completed": 2,
+          "abandoned": 1,
+          "top_offenders": [
+            { "platform": "windows", "app_id": "youtube.exe", "app_label": "YouTube", "count": 2, "penalty_points": 10, "distraction_ms": 50000 },
+            { "platform": "android", "app_id": "com.google.android.youtube", "app_label": "YouTube", "count": 1, "penalty_points": 5, "distraction_ms": 30000 },
+            { "platform": "windows", "app_id": "discord.exe", "app_label": "Discord", "count": 1, "penalty_points": 5, "distraction_ms": 10000 }
+          ]
+        }
+      }
+    },
+    {
+      "name": "empty_input_rates_are_null",
+      "days": 30,
+      "start_utc_ms": 1000000,
+      "end_utc_ms": 3000000,
+      "input": { "segments": [], "ledger": [], "violations": [], "outcomes": [] },
+      "expected": {
+        "schema_version": 1,
+        "window": { "days": 30, "start_utc_ms": 1000000, "end_utc_ms": 3000000 },
+        "desktop": {
+          "focus_ms": 0, "grace_ms": 0, "penalized_ms": 0,
+          "focus_rate": null, "completion_rate": null,
+          "penalty_points": 0, "completed": 0, "abandoned": 0, "top_offenders": []
+        },
+        "android": {
+          "focus_ms": 0, "grace_ms": 0, "penalized_ms": 0,
+          "focus_rate": null, "completion_rate": null,
+          "penalty_points": 0, "completed": 0, "abandoned": 0, "top_offenders": []
+        },
+        "overall": {
+          "focus_ms": 0, "grace_ms": 0, "penalized_ms": 0,
+          "focus_rate": null, "completion_rate": null,
+          "penalty_points": 0, "completed": 0, "abandoned": 0, "top_offenders": []
+        }
+      }
+    }
+  ]
+}

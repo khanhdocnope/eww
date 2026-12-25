@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local-focus-guard/schema/sync-envelope.schema.json",
+  "title": "EVENT_BATCH",
+  "type": "object",
+  "required": ["schema_version", "batch_id", "sender_device_id", "sent_at_utc_ms", "events"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "batch_id": { "type": "string" },
+    "sender_device_id": { "type": "string" },
+    "sent_at_utc_ms": { "type": "integer" },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["event_id", "session_id", "device_id", "seq", "kind", "occurred_at_utc_ms", "device_monotonic_ms", "payload"],
+        "properties": {
+          "event_id": { "type": "string" },
+          "session_id": { "type": "string" },
+          "device_id": { "type": "string" },
+          "seq": { "type": "integer", "minimum": 1 },
+          "kind": { "type": "string" },
+          "occurred_at_utc_ms": { "type": "integer" },
+          "device_monotonic_ms": { "type": "integer" },
+          "payload": { "type": "object" }
+        }
+      }
+    }
+  }
+}

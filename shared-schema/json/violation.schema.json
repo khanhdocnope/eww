@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local-focus-guard/schema/violation.schema.json",
+  "title": "Violation",
+  "type": "object",
+  "required": ["id", "session_id", "platform", "kind", "episode_started_at_utc_ms", "penalized_at_utc_ms", "distraction_ms", "points"],
+  "properties": {
+    "id": { "type": "string" },
+    "session_id": { "type": "string" },
+    "platform": { "enum": ["windows", "android"] },
+    "kind": { "enum": ["DISTRACTION", "ABANDON", "PROCESS_DEATH"] },
+    "app_id": { "type": ["string", "null"] },
+    "app_label": { "type": ["string", "null"] },
+    "window_title": { "type": ["string", "null"] },
+    "episode_started_at_utc_ms": { "type": "integer" },
+    "penalized_at_utc_ms": { "type": "integer" },
+    "distraction_ms": { "type": "integer", "minimum": 0 },
+    "points": { "type": "integer", "minimum": 1 }
+  }
+}

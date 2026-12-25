@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "note": "Expect effects as strings: Warn, GuardOn, GuardOff, Minimize, Violation:<points>, Completed, Abandoned:<points>. Both Rust and Kotlin engines must match.",
+  "cases": [
+    {
+      "name": "completed_at_deadline",
+      "policy": { "duration_ms": 60000, "grace_period_ms": 30000, "warning_at_ms": 10000, "penalty_points": 5, "abandon_penalty_points": 20, "clean_return_ms": 5000 },
+      "steps": [
+        { "op": "tick", "at_ms": 0, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "tick", "at_ms": 59999, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "tick", "at_ms": 60000, "offending": null, "expect_phase": "COMPLETED", "expect_effects": ["GuardOff", "Completed"] }
+      ]
+    },
+    {
+      "name": "return_before_warning_no_penalty",
+      "policy": { "duration_ms": 600000, "grace_period_ms": 30000, "warning_at_ms": 10000, "penalty_points": 5, "abandon_penalty_points": 20, "clean_return_ms": 5000 },
+      "steps": [
+        { "op": "tick", "at_ms": 0, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "tick", "at_ms": 1000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": [] },
+        { "op": "tick", "at_ms": 5000, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] }
+      ]
+    },
+    {
+      "name": "warn_once_then_return",
+      "policy": { "duration_ms": 600000, "grace_period_ms": 30000, "warning_at_ms": 10000, "penalty_points": 5, "abandon_penalty_points": 20, "clean_return_ms": 5000 },
+      "steps": [
+        { "op": "tick", "at_ms": 0, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "tick", "at_ms": 1000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": [] },
+        { "op": "tick", "at_ms": 10999, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": [] },
+        { "op": "tick", "at_ms": 11000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": ["Warn"] },
+        { "op": "tick", "at_ms": 20000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": [] },
+        { "op": "tick", "at_ms": 21000, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] }
+      ]
+    },
+    {
+      "name": "penalty_once_after_grace_and_clean_return",
+      "policy": { "duration_ms": 600000, "grace_period_ms": 30000, "warning_at_ms": 10000, "penalty_points": 5, "abandon_penalty_points": 20, "clean_return_ms": 5000 },
+      "steps": [
+        { "op": "tick", "at_ms": 0, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "tick", "at_ms": 1000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": [] },
+        { "op": "tick", "at_ms": 11000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": ["Warn"] },
+        { "op": "tick", "at_ms": 30999, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": [] },
+        { "op": "tick", "at_ms": 31000, "offending": "youtube", "expect_phase": "PENALIZED", "expect_effects": ["GuardOn", "Violation:5"] },
+        { "op": "tick", "at_ms": 32000, "offending": "youtube", "expect_phase": "PENALIZED", "expect_effects": ["Minimize"] },
+        { "op": "tick", "at_ms": 33000, "offending": null, "expect_phase": "PENALIZED", "expect_effects": [] },
+        { "op": "tick", "at_ms": 37999, "offending": null, "expect_phase": "PENALIZED", "expect_effects": [] },
+        { "op": "tick", "at_ms": 38000, "offending": null, "expect_phase": "RUNNING", "expect_effects": ["GuardOff"] }
+      ]
+    },
+    {
+      "name": "penalized_does_not_double_penalize_short_returns",
+      "policy": { "duration_ms": 600000, "grace_period_ms": 30000, "warning_at_ms": 10000, "penalty_points": 5, "abandon_penalty_points": 20, "clean_return_ms": 5000 },
+      "steps": [
+        { "op": "tick", "at_ms": 0, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "tick", "at_ms": 1000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": [] },
+        { "op": "tick", "at_ms": 11000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": ["Warn"] },
+        { "op": "tick", "at_ms": 31000, "offending": "youtube", "expect_phase": "PENALIZED", "expect_effects": ["GuardOn", "Violation:5"] },
+        { "op": "tick", "at_ms": 32000, "offending": null, "expect_phase": "PENALIZED", "expect_effects": [] },
+        { "op": "tick", "at_ms": 33000, "offending": "youtube", "expect_phase": "PENALIZED", "expect_effects": ["Minimize"] },
+        { "op": "tick", "at_ms": 34000, "offending": null, "expect_phase": "PENALIZED", "expect_effects": [] },
+        { "op": "tick", "at_ms": 38999, "offending": null, "expect_phase": "PENALIZED", "expect_effects": [] },
+        { "op": "tick", "at_ms": 39000, "offending": null, "expect_phase": "RUNNING", "expect_effects": ["GuardOff"] }
+      ]
+    },
+    {
+      "name": "abandon_requires_confirmation",
+      "policy": { "duration_ms": 600000, "grace_period_ms": 30000, "warning_at_ms": 10000, "penalty_points": 5, "abandon_penalty_points": 20, "clean_return_ms": 5000 },
+      "steps": [
+        { "op": "tick", "at_ms": 0, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "abandon", "at_ms": 1000, "confirmed": false, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "abandon", "at_ms": 2000, "confirmed": true, "expect_phase": "ABANDONED", "expect_effects": ["GuardOff", "Abandoned:20"] },
+        { "op": "tick", "at_ms": 3000, "offending": "youtube", "expect_phase": "ABANDONED", "expect_effects": [] }
+      ]
+    },
+    {
+      "name": "deadline_wins_over_grace",
+      "policy": { "duration_ms": 60000, "grace_period_ms": 30000, "warning_at_ms": 10000, "penalty_points": 5, "abandon_penalty_points": 20, "clean_return_ms": 5000 },
+      "steps": [
+        { "op": "tick", "at_ms": 0, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "tick", "at_ms": 30000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": [] },
+        { "op": "tick", "at_ms": 40000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": ["Warn"] },
+        { "op": "tick", "at_ms": 60000, "offending": "youtube", "expect_phase": "COMPLETED", "expect_effects": ["GuardOff", "Completed"] }
+      ]
+    },
+    {
+      "name": "zero_grace_penalizes_immediately",
+      "policy": { "duration_ms": 600000, "grace_period_ms": 0, "warning_at_ms": 10000, "penalty_points": 5, "abandon_penalty_points": 20, "clean_return_ms": 5000 },
+      "steps": [
+        { "op": "tick", "at_ms": 0, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "tick", "at_ms": 1000, "offending": "youtube", "expect_phase": "PENALIZED", "expect_effects": ["GuardOn", "Violation:5"] }
+      ]
+    },
+    {
+      "name": "short_grace_warns_immediately",
+      "policy": { "duration_ms": 600000, "grace_period_ms": 5000, "warning_at_ms": 10000, "penalty_points": 5, "abandon_penalty_points": 20, "clean_return_ms": 5000 },
+      "steps": [
+        { "op": "tick", "at_ms": 0, "offending": null, "expect_phase": "RUNNING", "expect_effects": [] },
+        { "op": "tick", "at_ms": 1000, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": ["Warn"] },
+        { "op": "tick", "at_ms": 5999, "offending": "youtube", "expect_phase": "GRACE", "expect_effects": [] },
+        { "op": "tick", "at_ms": 6000, "offending": "youtube", "expect_phase": "PENALIZED", "expect_effects": ["GuardOn", "Violation:5"] }
+      ]
+    }
+  ]
+}

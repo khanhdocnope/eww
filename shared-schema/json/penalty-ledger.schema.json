@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local-focus-guard/schema/penalty-ledger.schema.json",
+  "title": "PenaltyLedgerEntry",
+  "type": "object",
+  "required": ["entry_id", "session_id", "platform", "source_key", "reason", "points", "occurred_at_utc_ms"],
+  "properties": {
+    "entry_id": { "type": "string" },
+    "session_id": { "type": "string" },
+    "platform": { "enum": ["windows", "android"] },
+    "violation_id": { "type": ["string", "null"] },
+    "source_key": { "type": "string" },
+    "reason": { "enum": ["DISTRACTION", "EARLY_ABANDON", "PROCESS_DEATH"] },
+    "points": { "type": "integer", "minimum": 1 },
+    "occurred_at_utc_ms": { "type": "integer" }
+  }
+}

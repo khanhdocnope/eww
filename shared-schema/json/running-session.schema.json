@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local-focus-guard/schema/running-session.schema.json",
+  "title": "SESSION_SNAPSHOT",
+  "type": "object",
+  "required": ["schema_version", "type", "session"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "type": { "const": "SESSION_SNAPSHOT" },
+    "session": { "$ref": "session.schema.json" },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "measured_offset_ms": { "type": "number" },
+        "rtt_ms": { "type": "number" }
+      }
+    }
+  },
+  "$defs": {
+    "config": {
+      "type": "object",
+      "required": ["duration_ms", "grace_period_ms", "warning_at_ms", "penalty_points", "abandon_penalty_points", "clean_return_ms"],
+      "properties": {
+        "duration_ms": { "type": "integer", "minimum": 1 },
+        "grace_period_ms": { "type": "integer", "minimum": 0 },
+        "warning_at_ms": { "type": "integer", "minimum": 0 },
+        "penalty_points": { "type": "integer", "minimum": 1 },
+        "abandon_penalty_points": { "type": "integer", "minimum": 1 },
+        "clean_return_ms": { "type": "integer", "minimum": 0 },
+        "allowed_targets": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

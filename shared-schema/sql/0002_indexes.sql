@@ -1,0 +1,10 @@
+CREATE INDEX IF NOT EXISTS idx_events_session ON session_events(session_id, occurred_at_utc_ms);
+CREATE INDEX IF NOT EXISTS idx_events_device_seq ON session_events(device_id, seq);
+CREATE INDEX IF NOT EXISTS idx_violations_session ON violations(session_id);
+CREATE INDEX IF NOT EXISTS idx_violations_time ON violations(penalized_at_utc_ms);
+CREATE INDEX IF NOT EXISTS idx_ledger_time ON penalty_ledger(occurred_at_utc_ms);
+CREATE INDEX IF NOT EXISTS idx_ledger_platform_time ON penalty_ledger(platform, occurred_at_utc_ms);
+CREATE INDEX IF NOT EXISTS idx_segments_session ON focus_segments(session_id);
+CREATE INDEX IF NOT EXISTS idx_segments_platform ON focus_segments(platform, phase);
+CREATE INDEX IF NOT EXISTS idx_outbox_due ON sync_outbox(target, delivered_at_utc_ms, next_attempt_at_utc_ms);
+CREATE INDEX IF NOT EXISTS idx_sessions_end ON sessions(ended_at_utc_ms);

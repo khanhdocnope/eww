@@ -1,0 +1,22 @@
+# Node / frontend
+desktop/node_modules/
+desktop/dist/
+
+# Rust / Tauri
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+
+# Android / Gradle
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
+mobile/.idea/
+*.iml
+mobile/captures/
+.cxx/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

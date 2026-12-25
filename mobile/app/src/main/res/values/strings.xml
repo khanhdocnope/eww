@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Local Focus Guard</string>
+    <string name="accessibility_label">Local Focus Guard — giám sát ứng dụng foreground</string>
+    <string name="accessibility_description">Chỉ đọc tên package ứng dụng đang ở foreground để phát hiện xao nhãng. Không đọc nội dung màn hình, không ghi phím, không đọc văn bản.</string>
+</resources>

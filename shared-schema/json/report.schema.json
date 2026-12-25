@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local-focus-guard/schema/report.schema.json",
+  "title": "Report",
+  "type": "object",
+  "required": ["schema_version", "window", "overall", "desktop", "android"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "window": {
+      "type": "object",
+      "required": ["days", "start_utc_ms", "end_utc_ms"],
+      "properties": {
+        "days": { "enum": [7, 30] },
+        "start_utc_ms": { "type": "integer" },
+        "end_utc_ms": { "type": "integer" }
+      }
+    },
+    "desktop": { "$ref": "#/$defs/slice" },
+    "android": { "$ref": "#/$defs/slice" },
+    "overall": { "$ref": "#/$defs/slice" }
+  },
+  "$defs": {
+    "slice": {
+      "type": "object",
+      "required": ["focus_ms", "grace_ms", "penalized_ms", "focus_rate", "penalty_points", "completed", "abandoned", "top_offenders"],
+      "properties": {
+        "focus_ms": { "type": "integer" },
+        "grace_ms": { "type": "integer" },
+        "penalized_ms": { "type": "integer" },
+        "focus_rate": { "type": ["number", "null"] },
+        "completion_rate": { "type": ["number", "null"] },
+        "penalty_points": { "type": "integer" },
+        "completed": { "type": "integer" },
+        "abandoned": { "type": "integer" },
+        "top_offenders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["platform", "app_id", "app_label", "count", "penalty_points", "distraction_ms"],
+            "properties": {
+              "platform": { "enum": ["windows", "android"] },
+              "app_id": { "type": "string" },
+              "app_label": { "type": ["string", "null"] },
+              "count": { "type": "integer" },
+              "penalty_points": { "type": "integer" },
+              "distraction_ms": { "type": "integer" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

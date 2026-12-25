@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "window": { "days": 30, "start_utc_ms": 1796174400000, "end_utc_ms": 1798766400000 },
+  "desktop": {
+    "focus_ms": 550000,
+    "grace_ms": 60000,
+    "penalized_ms": 80000,
+    "focus_rate": 0.7971014492753623,
+    "completion_rate": 0.6666666666666666,
+    "penalty_points": 30,
+    "completed": 2,
+    "abandoned": 1,
+    "top_offenders": [
+      { "platform": "windows", "app_id": "discord.exe", "app_label": "Discord", "count": 1, "penalty_points": 5, "distraction_ms": 30000 },
+      { "platform": "windows", "app_id": "youtube.exe", "app_label": "YouTube", "count": 1, "penalty_points": 5, "distraction_ms": 30000 }
+    ]
+  },
+  "android": {
+    "focus_ms": 230000,
+    "grace_ms": 30000,
+    "penalized_ms": 40000,
+    "focus_rate": 0.7666666666666667,
+    "completion_rate": 0.5,
+    "penalty_points": 25,
+    "completed": 1,
+    "abandoned": 1,
+    "top_offenders": [
+      { "platform": "android", "app_id": "com.google.android.youtube", "app_label": "YouTube", "count": 1, "penalty_points": 5, "distraction_ms": 30000 }
+    ]
+  },
+  "overall": {
+    "focus_ms": 780000,
+    "grace_ms": 90000,
+    "penalized_ms": 120000,
+    "focus_rate": 0.7878787878787878,
+    "completion_rate": 0.6,
+    "penalty_points": 55,
+    "completed": 3,
+    "abandoned": 2,
+    "top_offenders": [
+      { "platform": "windows", "app_id": "discord.exe", "app_label": "Discord", "count": 1, "penalty_points": 5, "distraction_ms": 30000 },
+      { "platform": "android", "app_id": "com.google.android.youtube", "app_label": "YouTube", "count": 1, "penalty_points": 5, "distraction_ms": 30000 },
+      { "platform": "windows", "app_id": "youtube.exe", "app_label": "YouTube", "count": 1, "penalty_points": 5, "distraction_ms": 30000 }
+    ]
+  }
+}

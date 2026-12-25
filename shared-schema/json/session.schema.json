@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local-focus-guard/schema/session.schema.json",
+  "title": "Session",
+  "type": "object",
+  "required": ["id", "task", "platform", "state", "config", "authority_device_id", "fencing_token", "revision", "started_at_utc_ms", "deadline_at_utc_ms"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "task": { "type": "string", "minLength": 1 },
+    "platform": { "enum": ["windows", "android"] },
+    "state": { "enum": ["RUNNING", "GRACE", "PENALIZED", "ABANDONED", "COMPLETED"] },
+    "config": { "$ref": "running-session.schema.json#/$defs/config" },
+    "authority_device_id": { "type": "string" },
+    "fencing_token": { "type": "integer", "minimum": 1 },
+    "revision": { "type": "integer", "minimum": 0 },
+    "started_at_utc_ms": { "type": "integer" },
+    "deadline_at_utc_ms": { "type": "integer" }
+  }
+}
