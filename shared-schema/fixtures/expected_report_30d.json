@@ -16,10 +16,10 @@
     ]
   },
   "android": {
-    "focus_ms": 230000,
+    "focus_ms": 290000,
     "grace_ms": 30000,
     "penalized_ms": 40000,
-    "focus_rate": 0.7666666666666667,
+    "focus_rate": 0.8055555555555556,
     "completion_rate": 0.5,
     "penalty_points": 25,
     "completed": 1,
@@ -29,10 +29,10 @@
     ]
   },
   "overall": {
-    "focus_ms": 780000,
+    "focus_ms": 840000,
     "grace_ms": 90000,
     "penalized_ms": 120000,
-    "focus_rate": 0.7878787878787878,
+    "focus_rate": 0.8,
     "completion_rate": 0.6,
     "penalty_points": 55,
     "completed": 3,
