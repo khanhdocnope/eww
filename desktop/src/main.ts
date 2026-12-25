@@ -186,11 +186,12 @@ function processChipsHtml(): string {
 }
 
 function startLayoutHtml(): string {
-  const terminal = view && !view.active && (view.phase === "COMPLETED" || view.phase === "ABANDONED");
-  const banner = terminal
-    ? `<div class="notice ${view.phase === "COMPLETED" ? "accent" : "danger"}" style="margin-bottom:16px">
-        Phiên trước: <strong>${esc(PHASE_LABEL[view.phase])}</strong> — ${esc(view.task ?? "")}.
-        ${view.phase === "ABANDONED" ? `Đã trừ ${view.abandon_penalty_points} điểm kỷ luật.` : "Không có điểm phạt mới."}
+  const v = view;
+  const terminal = v !== null && !v.active && (v.phase === "COMPLETED" || v.phase === "ABANDONED");
+  const banner = terminal && v !== null
+    ? `<div class="notice ${v.phase === "COMPLETED" ? "accent" : "danger"}" style="margin-bottom:16px">
+        Phiên trước: <strong>${esc(PHASE_LABEL[v.phase])}</strong> — ${esc(v.task ?? "")}.
+        ${v.phase === "ABANDONED" ? `Đã trừ ${v.abandon_penalty_points} điểm kỷ luật.` : "Không có điểm phạt mới."}
       </div>`
     : "";
   return `<div class="grid-2">
