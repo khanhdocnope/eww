@@ -1,3 +1,4 @@
+import java.io.File
 import java.security.MessageDigest
 
 plugins {
@@ -8,13 +9,13 @@ plugins {
 
 val sharedSchemaDir = rootProject.layout.projectDirectory.dir("../shared-schema").asFile
 
-fun sha256(file: java.io.File): String {
+fun sha256(file: File): String {
     val digest = MessageDigest.getInstance("SHA-256").digest(file.readBytes())
     return digest.joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') }
 }
 
-val ddl0001Hash = sha256(java.io.File(sharedSchemaDir, "sql/0001_init.sql"))
-val ddl0002Hash = sha256(java.io.File(sharedSchemaDir, "sql/0002_indexes.sql"))
+val ddl0001Hash = sha256(File(sharedSchemaDir, "sql/0001_init.sql"))
+val ddl0002Hash = sha256(File(sharedSchemaDir, "sql/0002_indexes.sql"))
 
 android {
     namespace = "com.localfocusguard.app"
@@ -48,7 +49,7 @@ android {
     sourceSets {
         getByName("main") {
             // Nhung DDL truc tiep tu shared-schema/sql (khong copy tay).
-            assets.srcDir(java.io.File(sharedSchemaDir, "sql"))
+            assets.srcDir(File(sharedSchemaDir, "sql"))
         }
         getByName("test") {
             // Test vectors/doc lap tu shared-schema tren classpath.
