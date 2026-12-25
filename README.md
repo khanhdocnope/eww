@@ -48,7 +48,7 @@ Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) chạy trên pus
 - **Desktop (windows-latest):** `pnpm install` → `pnpm build` (type-check + Vite) → `cargo test` (engine vectors, report vectors, DB tests, recovery tests) → **chỉ khi test pass** mới `pnpm tauri build --no-bundle` và upload `local-focus-guard.exe`.
 - **Android (ubuntu-latest):** cài JDK 17 + Android platform 35 → Gradle 8.9 `testDebugUnitTest` → **chỉ khi test pass** mới `assembleDebug` và upload `app-debug.apk`.
 
-Trạng thái workflow: **chưa chạy** (vừa thêm, chưa có kết quả từ GitHub Actions). Nếu job đỏ, xem log trong tab Actions của repo.
+Trạng thái workflow: **đã chạy và pass** trên GitHub Actions tại run [`51790691779`](https://github.com/khanhdocnope/eww/actions/runs/51790691779) (commit `7092f40`): Desktop `cargo test` 10 test pass + build `local-focus-guard.exe`; Android `testDebugUnitTest` + `assembleDebug` pass. Artifact tải ở trang run (artifact `desktop-windows`, `android-debug-apk`). Lưu ý: CI chạy trên runner của GitHub, **không phải** trên máy AntiGem; kết quả test runtime/thủ công trên PC và điện thoại thật vẫn cần người dùng tự làm.
 
 ## Giới hạn MVP hiện tại (tóm tắt)
 

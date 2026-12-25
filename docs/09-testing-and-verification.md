@@ -151,4 +151,8 @@ Workflow `.github/workflows/ci.yml` (chạy trên runner của GitHub, không ph
 
 - Trigger: `push` và `pull_request` vào `main`, `workflow_dispatch`. Quyền `contents: read`.
 - Repo chưa có `Cargo.lock`/`pnpm-lock.yaml`/`gradlew`; CI cài dependency trực tiếp bằng pnpm và Gradle 8.9 (không cần wrapper). Sau khi có lockfile, có thể đổi sang `--frozen-lockfile`/`--locked`.
-- Trạng thái: **chưa xác nhận kết quả** tại thời điểm viết tài liệu; xem tab Actions của repo để biết job pass/fail. Khi job đỏ, đọc log bước lỗi, sửa mã trên nhánh mới và để CI chạy lại.
+- Trạng thái: **đã pass** tại run [`51790691779`](https://github.com/khanhdocnope/eww/actions/runs/51790691779) (commit `7092f40`):
+  - Desktop: `cargo test` pass 10 test (8 unit trong lib: 5 DB/LAN ingest + 3 recovery; 1 `engine_vectors`; 1 `report_vectors`) → build release `local-focus-guard.exe` → artifact `desktop-windows`.
+  - Android: `testDebugUnitTest` pass (6 test JVM: 4 file `EngineVectorsTest`, `ReportVectorsTest`, `PolicyTest`, `IdsTest`) → `assembleDebug` → artifact `android-debug-apk` (~8.6 MB).
+- Các lỗi CI đã gặp và sửa trong quá trình đưa lên GitHub: setup-android gói `tools` không còn (đổi sang `packages: platform-tools`), TS18047 trong `main.ts`, thiếu `icons/icon.ico` cho Windows resource, `java.io.File` trong Kotlin DSL (`import java.io.File`), borrow `session_id` trong `abandon_session`, và fixture `expected_report_7d/30d.json` tính thiếu segment RUNNING 60 s của phiên Android bị bỏ ngang (đã sửa `android.focus_ms` 230000 → 290000; `overall.focus_ms` 7d 720000 → 780000, 30d 780000 → 840000).
+- Lưu ý: CI chạy trên runner của GitHub, không chạy trên máy AntiGem; kịch bản thủ công/E2E bên dưới vẫn cần chạy trên PC Windows và điện thoại thật.

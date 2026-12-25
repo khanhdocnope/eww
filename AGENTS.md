@@ -6,7 +6,7 @@ Quy tắc bắt buộc cho mọi agent và người đóng góp làm việc tron
 
 - Sản phẩm: **Local Focus Guard** — time-boxer có điểm phạt, khóa xao nhãng và báo cáo kỷ luật, chạy local-first trên **Windows 11** và **Android**.
 - Thứ tự ưu tiên khi có mâu thuẫn: **yêu cầu mới nhất của người dùng > AGENTS.md > `docs/` > code hiện có**.
-- Trạng thái hiện tại (12/2026): **MVP đã viết mã nguồn** cho shared contract (`shared-schema/`), desktop (Tauri v2 + Rust + Vanilla TS/Vite, gồm LAN hub cơ bản) và Android (Kotlin + Jetpack Compose, gồm LAN push client). Cloud, strict mode, mDNS/join/follower và hardening **chưa làm**. **Toàn bộ mã chưa được biên dịch/chạy test** — xem mục 2 và `docs/10-roadmap-and-open-decisions.md`.
+- Trạng thái hiện tại (12/2026): **MVP đã viết mã nguồn** cho shared contract (`shared-schema/`), desktop (Tauri v2 + Rust + Vanilla TS/Vite, gồm LAN hub cơ bản) và Android (Kotlin + Jetpack Compose, gồm LAN push client). Cloud, strict mode, mDNS/join/follower và hardening **chưa làm**. Trên máy AntiGem **không chạy build/test** (mục 2); GitHub Actions CI (`.github/workflows/ci.yml`) đã test + build pass lần đầu tại run `51790691779` (desktop Windows: 10 test Rust + `pnpm tauri build --no-bundle`; Android: `testDebugUnitTest` + `assembleDebug`). Kiểm thử thủ công/E2E trên PC và điện thoại thật vẫn chưa thực hiện — xem `docs/09-testing-and-verification.md` và `docs/10-roadmap-and-open-decisions.md`.
 - Trước khi làm một hạng mục mới, đọc tài liệu liên quan trong `docs/`; nếu thay đổi contract (schema, state machine, sync, báo cáo) phải cập nhật tài liệu trong cùng thay đổi.
 
 ## 2. Quy tắc môi trường — KHÔNG BUILD, KHÔNG TEST TRÊN MÁY NÀY
